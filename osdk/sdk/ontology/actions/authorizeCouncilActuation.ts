@@ -11,23 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace authorizeCouncilActuation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvingBody: {
-      displayName: 'ApprovingBody';
+    approvalAuthority: {
+      displayName: 'ApprovalAuthority';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    authorizedAt: {
-      displayName: 'AuthorizedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    councilLevel: {
-      displayName: 'CouncilLevel';
+    approvalTimestamp: {
+      displayName: 'ApprovalTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conditionsAttached: {
+      displayName: 'ConditionsAttached';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,22 +59,28 @@ export namespace authorizeCouncilActuation {
       nullable: false;
       type: 'string';
     };
-    expiryAt: {
-      displayName: 'ExpiryAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isActuationAuthorized: {
-      displayName: 'IsActuationAuthorized';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revocable: {
+      displayName: 'Revocable';
+      multiplicity: false;
+      nullable: true;
       type: 'boolean';
     };
     updatedAt: {
@@ -86,14 +98,16 @@ export namespace authorizeCouncilActuation {
   };
 
   /**
-   * Record a Council Lv7+ authorization for live actuation of a risk-gated extraction project.
+   * Issues a formal council approval for a risk-gated extraction project, optionally with conditions.
    */
   export interface Params {
-    readonly approvingBody: ActionParam.PrimitiveType<'string'>;
+    readonly approvalAuthority: ActionParam.PrimitiveType<'string'>;
 
-    readonly authorizedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly approvalTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly councilLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conditionsAttached: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +117,13 @@ export namespace authorizeCouncilActuation {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiryAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActuationAuthorized: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revocable?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace authorizeCouncilActuation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a Council Lv7+ authorization for live actuation of a risk-gated extraction project.
+     * Issues a formal council approval for a risk-gated extraction project, optionally with conditions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: authorizeCouncilActuation.Params,
@@ -132,29 +148,31 @@ export namespace authorizeCouncilActuation {
 }
 
 /**
- * Record a Council Lv7+ authorization for live actuation of a risk-gated extraction project.
+ * Issues a formal council approval for a risk-gated extraction project, optionally with conditions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} approvingBody
- * @param {ActionParam.PrimitiveType<"timestamp">} [authorizedAt]
- * @param {ActionParam.PrimitiveType<"integer">} councilLevel
+ * @param {ActionParam.PrimitiveType<"string">} approvalAuthority
+ * @param {ActionParam.PrimitiveType<"timestamp">} approvalTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} conditionsAttached
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [expiryAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActuationAuthorized
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [revocable]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface authorizeCouncilActuation extends ActionDefinition<authorizeCouncilActuation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'authorizeCouncilActuation';
-    description: 'Record a Council Lv7+ authorization for live actuation of a risk-gated extraction project.';
+    description: 'Issues a formal council approval for a risk-gated extraction project, optionally with conditions.';
     displayName: 'Authorize Council Actuation';
     modifiedEntities: {
       CouncilGateApproval: {

@@ -17,16 +17,18 @@ import type {
 
 export namespace CouncilGateApproval {
   export type PropertyKeys =
-    | 'approvingBody'
-    | 'authorizedAt'
-    | 'councilLevel'
+    | 'approvalAuthority'
+    | 'approvalTimestamp'
+    | 'canonicalTargetId'
+    | 'conditionsAttached'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'expiryAt'
     | 'governanceStatus'
-    | 'isActuationAuthorized'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revocable'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,21 +40,27 @@ export namespace CouncilGateApproval {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovingBody'
+     *   display name: 'ApprovalAuthority'
      */
-    readonly approvingBody: $PropType['string'] | undefined;
+    readonly approvalAuthority: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuthorizedAt'
+     *   display name: 'ApprovalTimestamp'
      */
-    readonly authorizedAt: $PropType['timestamp'] | undefined;
+    readonly approvalTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CouncilLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly councilLevel: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConditionsAttached'
+     */
+    readonly conditionsAttached: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +88,27 @@ export namespace CouncilGateApproval {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiryAt'
-     */
-    readonly expiryAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActuationAuthorized'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActuationAuthorized: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Revocable'
+     */
+    readonly revocable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface CouncilGateApproval extends $ObjectTypeDefinition {
     strictProps: CouncilGateApproval.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CouncilGateApproval';
-    description: 'A Council Lv7+ approval record authorizing live actuation for an extraction project.';
+    description: 'A formal authorization record issued by the governing council for a risk-gated extraction project.';
     displayName: 'Council Gate Approval';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface CouncilGateApproval extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       verdict: $ObjectMetadata.Link<RiskGateVerdict, false>;
@@ -161,21 +175,27 @@ export interface CouncilGateApproval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovingBody'
+       *   display name: 'ApprovalAuthority'
        */
-      approvingBody: $PropertyDef<'string', 'nullable', 'single'>;
+      approvalAuthority: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuthorizedAt'
+       *   display name: 'ApprovalTimestamp'
        */
-      authorizedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      approvalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CouncilLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      councilLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConditionsAttached'
+       */
+      conditionsAttached: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +223,27 @@ export interface CouncilGateApproval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiryAt'
-       */
-      expiryAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActuationAuthorized'
+       *   display name: 'OntologyVerificationState'
        */
-      isActuationAuthorized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Revocable'
+       */
+      revocable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

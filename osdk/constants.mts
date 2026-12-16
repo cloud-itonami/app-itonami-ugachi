@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.ugachiextractionriskgate" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiUgachi" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Ugachi Extraction Risk Gate" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for the §2(l) extraction-risk assessment boundary that authorizes or refuses mining, drilling, and quarrying projects through a multi-generational wellbecoming risk gate." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for the §2(l) extraction risk-gate boundary that assesses, refuses, or permits-designs mining and extraction projects through multi-generational wellbecoming risk evaluation." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "ugachiExtractionRiskGateToRepositoryAnchor",
+    "fromObject": "ExtractionProject",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "ugachiExtractionRiskGateToCanonicalParent",
+    "fromObject": "ExtractionProject",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/ugachi-extraction-risk-gate-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -19,10 +41,10 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "ExtractionProject": "entityId",
   "RiskGateVerdict": "entityId",
-  "WellbecomingRecord": "entityId",
+  "CouncilGateApproval": "entityId",
   "ConsentAttestation": "entityId",
   "SupplyDiversificationPlan": "entityId",
-  "CouncilGateApproval": "entityId"
+  "WellbecomingRecord": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "submit-extraction-project": {
@@ -33,6 +55,10 @@ export const ACTION_BINDINGS = {
     "objectType": "RiskGateVerdict",
     "primaryKey": "entityId"
   },
+  "authorize-council-actuation": {
+    "objectType": "CouncilGateApproval",
+    "primaryKey": "entityId"
+  },
   "attest-community-consent": {
     "objectType": "ConsentAttestation",
     "primaryKey": "entityId"
@@ -41,8 +67,8 @@ export const ACTION_BINDINGS = {
     "objectType": "SupplyDiversificationPlan",
     "primaryKey": "entityId"
   },
-  "authorize-council-actuation": {
-    "objectType": "CouncilGateApproval",
+  "update-wellbecoming-trajectory": {
+    "objectType": "WellbecomingRecord",
     "primaryKey": "entityId"
   }
 } as const;

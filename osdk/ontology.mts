@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-ugachi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objExtractionProject = defineObject({
   apiName: "ExtractionProject",
   displayName: "Extraction Project",
   pluralDisplayName: "Extraction Projects",
-  description: "A proposed mining, well, quarry, or brine extraction initiative submitted for risk-gate assessment.",
+  description: "A proposed mine, well, quarry, or brine extraction initiative submitted for risk-gate assessment.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,14 +136,17 @@ export const objExtractionProject = defineObject({
     entityId: str(),
     projectName: str(),
     projectType: str(),
-    depthMeters: int(),
-    estimatedYieldTons: dbl(),
-    isDeepSea: bool(),
+    depthMeters: dbl(),
+    supplyDiversificationScore: dbl(),
     submittedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    gateStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,92 +156,24 @@ export const objRiskGateVerdict = defineObject({
   apiName: "RiskGateVerdict",
   displayName: "Risk Gate Verdict",
   pluralDisplayName: "Risk Gate Verdicts",
-  description: "The formal assessment outcome produced by the ugachi gate for a given extraction project.",
+  description: "The formal assessment outcome of a multi-generational wellbecoming risk evaluation for an extraction project.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    verdictCode: str(),
+    verdictOutcome: str(),
     riskScore: dbl(),
-    gateVersion: str(),
+    generationalImpact: int(),
+    wellbecomingAlignment: bool(),
     assessedAt: ts(),
-    isActuationBlocked: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWellbecomingRecord = defineObject({
-  apiName: "WellbecomingRecord",
-  displayName: "Wellbecoming Record",
-  pluralDisplayName: "Wellbecoming Records",
-  description: "A multi-generational (child-grandchild) wellbecoming impact assessment tied to an extraction project.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    generationDepth: int(),
-    soilRecoveryScore: dbl(),
-    aquiferImpactIndex: dbl(),
-    isRemediable: bool(),
-    assessedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objConsentAttestation = defineObject({
-  apiName: "ConsentAttestation",
-  displayName: "Consent Attestation",
-  pluralDisplayName: "Consent Attestations",
-  description: "A formal attestation of community or stakeholder consent for an extraction project.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    attestingBody: str(),
-    consentScope: str(),
-    isMonopolyEntrenching: bool(),
-    signedAt: ts(),
-    isRevocable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSupplyDiversificationPlan = defineObject({
-  apiName: "SupplyDiversificationPlan",
-  displayName: "Supply Diversification Plan",
-  pluralDisplayName: "Supply Diversification Plans",
-  description: "A plan demonstrating how an extraction project contributes to or mitigates supply concentration risk.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    planName: str(),
-    diversificationScore: dbl(),
-    alternativeSourcesCount: int(),
-    isReversible: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,21 +183,103 @@ export const objCouncilGateApproval = defineObject({
   apiName: "CouncilGateApproval",
   displayName: "Council Gate Approval",
   pluralDisplayName: "Council Gate Approvals",
-  description: "A Council Lv7+ approval record authorizing live actuation for an extraction project.",
+  description: "A formal authorization record issued by the governing council for a risk-gated extraction project.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    councilLevel: int(),
-    approvingBody: str(),
-    isActuationAuthorized: bool(),
-    authorizedAt: ts(),
-    expiryAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    approvalAuthority: str(),
+    approvalTimestamp: ts(),
+    conditionsAttached: str(),
+    revocable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objConsentAttestation = defineObject({
+  apiName: "ConsentAttestation",
+  displayName: "Consent Attestation",
+  pluralDisplayName: "Consent Attestations",
+  description: "A recorded attestation of community or stakeholder consent for an extraction project.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    consentingCommunity: str(),
+    consentScope: str(),
+    attestedAt: ts(),
+    retractionWindowDays: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSupplyDiversificationPlan = defineObject({
+  apiName: "SupplyDiversificationPlan",
+  displayName: "Supply Diversification Plan",
+  pluralDisplayName: "Supply Diversification Plans",
+  description: "A plan detailing how an extraction project contributes to or mitigates supply chain concentration risk.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    planObjective: str(),
+    concentrationRiskBefore: dbl(),
+    concentrationRiskAfter: dbl(),
+    remediationSteps: str(),
+    reversibilityScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objWellbecomingRecord = defineObject({
+  apiName: "WellbecomingRecord",
+  displayName: "Wellbecoming Record",
+  pluralDisplayName: "Wellbecoming Records",
+  description: "A longitudinal record tracking the wellbecoming alignment and generational impact trajectory of an extraction project.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    trajectoryPhase: str(),
+    generationalHorizon: int(),
+    remediationCommitment: bool(),
+    lastUpdated: ts(),
+    harmonyIndex: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -247,31 +308,31 @@ export const linkProjectHasVerdict = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProjectHasWellbecoming = defineLink({
-  apiName: "projectHasWellbecoming",
+export const linkVerdictRequiresApproval = defineLink({
+  apiName: "verdictRequiresApproval",
   one: {
-    object: objExtractionProject,
+    object: objRiskGateVerdict,
     metadata: {
-      apiName: "wellbecomingRecords",
-      displayName: "wellbecomingRecords",
-      pluralDisplayName: "wellbecomingRecords",
+      apiName: "approvals",
+      displayName: "approvals",
+      pluralDisplayName: "approvals",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWellbecomingRecord,
+    object: objCouncilGateApproval,
     metadata: {
-      apiName: "project",
-      displayName: "project",
-      pluralDisplayName: "project",
+      apiName: "verdict",
+      displayName: "verdict",
+      pluralDisplayName: "verdict",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProjectHasConsent = defineLink({
-  apiName: "projectHasConsent",
+export const linkProjectRequiresConsent = defineLink({
+  apiName: "projectRequiresConsent",
   one: {
     object: objExtractionProject,
     metadata: {
@@ -293,8 +354,8 @@ export const linkProjectHasConsent = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProjectHasDiversification = defineLink({
-  apiName: "projectHasDiversification",
+export const linkProjectHasDiversificationPlan = defineLink({
+  apiName: "projectHasDiversificationPlan",
   one: {
     object: objExtractionProject,
     metadata: {
@@ -316,40 +377,86 @@ export const linkProjectHasDiversification = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkVerdictRequiresCouncilApproval = defineLink({
-  apiName: "verdictRequiresCouncilApproval",
+export const linkProjectTracksWellbecoming = defineLink({
+  apiName: "projectTracksWellbecoming",
   one: {
-    object: objRiskGateVerdict,
+    object: objExtractionProject,
     metadata: {
-      apiName: "councilApprovals",
-      displayName: "councilApprovals",
-      pluralDisplayName: "councilApprovals",
+      apiName: "wellbecomingRecords",
+      displayName: "wellbecomingRecords",
+      pluralDisplayName: "wellbecomingRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCouncilGateApproval,
+    object: objWellbecomingRecord,
     metadata: {
-      apiName: "verdict",
-      displayName: "verdict",
-      pluralDisplayName: "verdict",
+      apiName: "project",
+      displayName: "project",
+      pluralDisplayName: "project",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "ugachiExtractionRiskGateToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "ugachiExtractionRiskGateGovernedRecords",
+      displayName: "ugachiExtractionRiskGateGovernedRecords",
+      pluralDisplayName: "ugachiExtractionRiskGateGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objExtractionProject,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "ugachiExtractionRiskGateToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "ugachiExtractionRiskGateDomainItems",
+      displayName: "ugachiExtractionRiskGateDomainItems",
+      pluralDisplayName: "ugachiExtractionRiskGateDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objExtractionProject,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionSubmitExtractionProject = defineCreateObjectAction({
   objectType: objExtractionProject,
   apiName: "submit-extraction-project",
   displayName: "Submit Extraction Project",
-  description: "Submit a new extraction project for risk-gate assessment by the ugachi gate.",
+  description: "Creates a new extraction project record and initiates the risk-gate assessment pipeline.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     projectName: reqStr(),
     projectType: reqStr(),
-    depthMeters: reqInt(),
+    depthMeters: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,51 +469,13 @@ export const actionRunRiskGateAssessment = defineCreateObjectAction({
   objectType: objRiskGateVerdict,
   apiName: "run-risk-gate-assessment",
   displayName: "Run Risk Gate Assessment",
-  description: "Execute the multi-generational wellbecoming risk gate and produce a verdict for the linked extraction project.",
+  description: "Executes the multi-generational wellbecoming risk evaluation and produces a formal verdict.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    verdictCode: reqStr(),
+    verdictOutcome: reqStr(),
     riskScore: reqDbl(),
-    gateVersion: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAttestCommunityConsent = defineCreateObjectAction({
-  objectType: objConsentAttestation,
-  apiName: "attest-community-consent",
-  displayName: "Attest Community Consent",
-  description: "Record a formal consent attestation from a community or stakeholder body for an extraction project.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    attestingBody: reqStr(),
-    consentScope: reqStr(),
-    isMonopolyEntrenching: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionProposeR0Remediation = defineCreateObjectAction({
-  objectType: objSupplyDiversificationPlan,
-  apiName: "propose-r0-remediation",
-  displayName: "Propose R0 Remediation",
-  description: "Design a reversible, remediated extraction pathway with supply diversification for a refused project.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    planName: reqStr(),
-    diversificationScore: reqDbl(),
-    alternativeSourcesCount: reqInt(),
+    generationalImpact: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +488,70 @@ export const actionAuthorizeCouncilActuation = defineCreateObjectAction({
   objectType: objCouncilGateApproval,
   apiName: "authorize-council-actuation",
   displayName: "Authorize Council Actuation",
-  description: "Record a Council Lv7+ authorization for live actuation of a risk-gated extraction project.",
+  description: "Issues a formal council approval for a risk-gated extraction project, optionally with conditions.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    councilLevel: reqInt(),
-    approvingBody: reqStr(),
-    isActuationAuthorized: reqBool(),
+    approvalAuthority: reqStr(),
+    approvalTimestamp: reqTs(),
+    conditionsAttached: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAttestCommunityConsent = defineCreateObjectAction({
+  objectType: objConsentAttestation,
+  apiName: "attest-community-consent",
+  displayName: "Attest Community Consent",
+  description: "Records a formal community or stakeholder consent attestation linked to an extraction project.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    consentingCommunity: reqStr(),
+    consentScope: reqStr(),
+    attestedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionProposeR0Remediation = defineCreateObjectAction({
+  objectType: objSupplyDiversificationPlan,
+  apiName: "propose-r0-remediation",
+  displayName: "Propose R0 Remediation",
+  description: "Creates a remediation and supply-diversification plan for a project flagged during risk assessment.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    planObjective: reqStr(),
+    concentrationRiskBefore: reqDbl(),
+    concentrationRiskAfter: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionUpdateWellbecomingTrajectory = defineCreateObjectAction({
+  objectType: objWellbecomingRecord,
+  apiName: "update-wellbecoming-trajectory",
+  displayName: "Update Wellbecoming Trajectory",
+  description: "Updates the wellbecoming alignment trajectory and harmony index for an extraction project.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    trajectoryPhase: reqStr(),
+    generationalHorizon: reqInt(),
+    remediationCommitment: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

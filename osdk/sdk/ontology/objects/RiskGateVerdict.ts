@@ -19,20 +19,23 @@ import type {
 export namespace RiskGateVerdict {
   export type PropertyKeys =
     | 'assessedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gateVersion'
+    | 'generationalImpact'
     | 'governanceStatus'
-    | 'isActuationBlocked'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'riskScore'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verdictCode';
+    | 'verdictOutcome'
+    | 'wellbecomingAlignment';
 
   export interface Links {
-    readonly councilApprovals: CouncilGateApproval.ObjectSet;
+    readonly approvals: CouncilGateApproval.ObjectSet;
     readonly project: $SingleLinkAccessor<ExtractionProject>;
   }
 
@@ -43,6 +46,12 @@ export namespace RiskGateVerdict {
      *   display name: 'AssessedAt'
      */
     readonly assessedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +79,9 @@ export namespace RiskGateVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'GateVersion'
+     *   display name: 'GenerationalImpact'
      */
-    readonly gateVersion: $PropType['string'] | undefined;
+    readonly generationalImpact: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +91,15 @@ export namespace RiskGateVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'IsActuationBlocked'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActuationBlocked: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,9 +121,15 @@ export namespace RiskGateVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'VerdictCode'
+     *   display name: 'VerdictOutcome'
      */
-    readonly verdictCode: $PropType['string'] | undefined;
+    readonly verdictOutcome: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WellbecomingAlignment'
+     */
+    readonly wellbecomingAlignment: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +160,7 @@ export interface RiskGateVerdict extends $ObjectTypeDefinition {
     strictProps: RiskGateVerdict.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RiskGateVerdict';
-    description: 'The formal assessment outcome produced by the ugachi gate for a given extraction project.';
+    description: 'The formal assessment outcome of a multi-generational wellbecoming risk evaluation for an extraction project.';
     displayName: 'Risk Gate Verdict';
     icon: {
       type: 'blueprint';
@@ -148,13 +169,13 @@ export interface RiskGateVerdict extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      councilApprovals: $ObjectMetadata.Link<CouncilGateApproval, true>;
+      approvals: $ObjectMetadata.Link<CouncilGateApproval, true>;
       project: $ObjectMetadata.Link<ExtractionProject, false>;
     };
     pluralDisplayName: '';
@@ -167,6 +188,12 @@ export interface RiskGateVerdict extends $ObjectTypeDefinition {
        *   display name: 'AssessedAt'
        */
       assessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +221,9 @@ export interface RiskGateVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateVersion'
+       *   display name: 'GenerationalImpact'
        */
-      gateVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      generationalImpact: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +233,15 @@ export interface RiskGateVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActuationBlocked'
+       *   display name: 'OntologyVerificationState'
        */
-      isActuationBlocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,9 +263,15 @@ export interface RiskGateVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerdictCode'
+       *   display name: 'VerdictOutcome'
        */
-      verdictCode: $PropertyDef<'string', 'nullable', 'single'>;
+      verdictOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WellbecomingAlignment'
+       */
+      wellbecomingAlignment: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.RiskGateVerdict';
     status: 'ACTIVE';

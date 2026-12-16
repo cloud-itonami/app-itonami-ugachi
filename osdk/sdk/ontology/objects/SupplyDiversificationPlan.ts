@@ -17,15 +17,19 @@ import type {
 
 export namespace SupplyDiversificationPlan {
   export type PropertyKeys =
-    | 'alternativeSourcesCount'
+    | 'canonicalTargetId'
+    | 'concentrationRiskAfter'
+    | 'concentrationRiskBefore'
     | 'createdAt'
-    | 'diversificationScore'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReversible'
-    | 'planName'
+    | 'ontologyVerificationState'
+    | 'planObjective'
+    | 'remediationSteps'
+    | 'repositoryAnchorId'
+    | 'reversibilityScore'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,21 +41,27 @@ export namespace SupplyDiversificationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'AlternativeSourcesCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly alternativeSourcesCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConcentrationRiskAfter'
+     */
+    readonly concentrationRiskAfter: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConcentrationRiskBefore'
+     */
+    readonly concentrationRiskBefore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DiversificationScore'
-     */
-    readonly diversificationScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +89,33 @@ export namespace SupplyDiversificationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsReversible'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isReversible: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanName'
+     *   display name: 'PlanObjective'
      */
-    readonly planName: $PropType['string'] | undefined;
+    readonly planObjective: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RemediationSteps'
+     */
+    readonly remediationSteps: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReversibilityScore'
+     */
+    readonly reversibilityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface SupplyDiversificationPlan extends $ObjectTypeDefinition {
     strictProps: SupplyDiversificationPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SupplyDiversificationPlan';
-    description: 'A plan demonstrating how an extraction project contributes to or mitigates supply concentration risk.';
+    description: 'A plan detailing how an extraction project contributes to or mitigates supply chain concentration risk.';
     displayName: 'Supply Diversification Plan';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface SupplyDiversificationPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       project: $ObjectMetadata.Link<ExtractionProject, false>;
@@ -154,21 +182,27 @@ export interface SupplyDiversificationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AlternativeSourcesCount'
+       *   display name: 'CanonicalTargetId'
        */
-      alternativeSourcesCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConcentrationRiskAfter'
+       */
+      concentrationRiskAfter: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConcentrationRiskBefore'
+       */
+      concentrationRiskBefore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DiversificationScore'
-       */
-      diversificationScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +230,33 @@ export interface SupplyDiversificationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReversible'
+       *   display name: 'OntologyVerificationState'
        */
-      isReversible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanName'
+       *   display name: 'PlanObjective'
        */
-      planName: $PropertyDef<'string', 'nullable', 'single'>;
+      planObjective: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RemediationSteps'
+       */
+      remediationSteps: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReversibilityScore'
+       */
+      reversibilityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

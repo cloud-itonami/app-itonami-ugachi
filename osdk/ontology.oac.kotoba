@@ -6,111 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-ugachi")
   (:iri-base "https://itonami.cloud/ns/ugachi-extraction-risk-gate#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :ugachi-extraction-risk-gate/ExtractionProject
     (:extends [:kotoba/Resource])
-    (:implements [:ugachi-extraction-risk-gate/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :ugachi-extraction-risk-gate/entityId)
-    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/projectName :ugachi-extraction-risk-gate/projectType :ugachi-extraction-risk-gate/depthMeters :ugachi-extraction-risk-gate/estimatedYieldTons :ugachi-extraction-risk-gate/isDeepSea :ugachi-extraction-risk-gate/submittedAt])
-    (:invariant "A CouncilGateApproval may only exist if its linked RiskGateVerdict has verdictCode 'propose-r0' or 'route-to-recovery' and isActuationBlocke")
-    (:meaning "Enforces that no extraction project may bypass the ugachi risk gate or receive actuation authorization without a passing verdict."))
+    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/projectName :ugachi-extraction-risk-gate/projectType :ugachi-extraction-risk-gate/depthMeters :ugachi-extraction-risk-gate/supplyDiversificationScore :ugachi-extraction-risk-gate/submittedAt :ugachi-extraction-risk-gate/gateStatus])
+    (:invariant "A verdict may only be issued when all required consent attestations and risk dimensions are present.")
+    (:meaning "Assesses extraction projects against multi-generational wellbecoming risk criteria and issues permit or refuse verdicts."))
 
   (class :ugachi-extraction-risk-gate/RiskGateVerdict
     (:extends [:kotoba/Resource])
-    (:implements [:ugachi-extraction-risk-gate/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :ugachi-extraction-risk-gate/entityId)
-    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/verdictCode :ugachi-extraction-risk-gate/riskScore :ugachi-extraction-risk-gate/gateVersion :ugachi-extraction-risk-gate/assessedAt :ugachi-extraction-risk-gate/isActuationBlocked])
-    (:invariant "An ExtractionProject must have at least one WellbecomingRecord with generationDepth >= 3 before a RiskGateVerdict is produced.")
-    (:meaning "Guarantees that every extraction project is assessed across all required generational depths before a verdict is issued."))
-
-  (class :ugachi-extraction-risk-gate/WellbecomingRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:ugachi-extraction-risk-gate/DomainGovernedArtifact])
-    (:primary-key :ugachi-extraction-risk-gate/entityId)
-    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/generationDepth :ugachi-extraction-risk-gate/soilRecoveryScore :ugachi-extraction-risk-gate/aquiferImpactIndex :ugachi-extraction-risk-gate/isRemediable :ugachi-extraction-risk-gate/assessedAt])
-    (:invariant "If a ConsentAttestation has isMonopolyEntrenching true, then isRevocable must also be true.")
-    (:meaning "Prevents approval of projects that entrench monopoly power without revocable community consent."))
-
-  (class :ugachi-extraction-risk-gate/ConsentAttestation
-    (:extends [:kotoba/Resource])
-    (:implements [:ugachi-extraction-risk-gate/DomainGovernedArtifact])
-    (:primary-key :ugachi-extraction-risk-gate/entityId)
-    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/attestingBody :ugachi-extraction-risk-gate/consentScope :ugachi-extraction-risk-gate/isMonopolyEntrenching :ugachi-extraction-risk-gate/signedAt :ugachi-extraction-risk-gate/isRevocable])
-    (:invariant "No RiskGateVerdict may set isActuationBlocked false without a corresponding CouncilGateApproval with councilLevel >= 7.")
-    (:meaning "Ensures ugachi never performs physical actuation and that all actuation authority remains at Council Lv7+."))
-
-  (class :ugachi-extraction-risk-gate/SupplyDiversificationPlan
-    (:extends [:kotoba/Resource])
-    (:implements [:ugachi-extraction-risk-gate/DomainGovernedArtifact])
-    (:primary-key :ugachi-extraction-risk-gate/entityId)
-    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/planName :ugachi-extraction-risk-gate/diversificationScore :ugachi-extraction-risk-gate/alternativeSourcesCount :ugachi-extraction-risk-gate/isReversible])
-    (:invariant "A RiskGateVerdict with verdictCode 'propose-r0' must link to a SupplyDiversificationPlan where isReversible is true and a WellbecomingRecord")
-    (:meaning "Requires that any project permitted through the gate must have a reversible, remediable pathway."))
+    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/verdictOutcome :ugachi-extraction-risk-gate/riskScore :ugachi-extraction-risk-gate/generationalImpact :ugachi-extraction-risk-gate/wellbecomingAlignment :ugachi-extraction-risk-gate/assessedAt])
+    (:invariant "The harmony index must be recalculated whenever a new generational horizon entry is recorded.")
+    (:meaning "Maintains the longitudinal generational impact record and harmony index for each extraction project."))
 
   (class :ugachi-extraction-risk-gate/CouncilGateApproval
     (:extends [:kotoba/Resource])
-    (:implements [:ugachi-extraction-risk-gate/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :ugachi-extraction-risk-gate/entityId)
-    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/councilLevel :ugachi-extraction-risk-gate/approvingBody :ugachi-extraction-risk-gate/isActuationAuthorized :ugachi-extraction-risk-gate/authorizedAt :ugachi-extraction-risk-gate/expiryAt])
+    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/approvalAuthority :ugachi-extraction-risk-gate/approvalTimestamp :ugachi-extraction-risk-gate/conditionsAttached :ugachi-extraction-risk-gate/revocable])
+    (:invariant "No approval may be issued for a project lacking a valid, un-retracted consent attestation.")
+    (:meaning "Validates and records community consent attestations, ensuring scope and retraction windows are honored."))
+
+  (class :ugachi-extraction-risk-gate/ConsentAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ugachi-extraction-risk-gate/entityId)
+    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/consentingCommunity :ugachi-extraction-risk-gate/consentScope :ugachi-extraction-risk-gate/attestedAt :ugachi-extraction-risk-gate/retractionWindowDays])
+    (:invariant "A remediation plan must demonstrate a measurable reduction in concentration risk and a reversibility score above threshold.")
+    (:meaning "Designs reversible, supply-diversifying remediation plans for projects that fail initial risk gates."))
+
+  (class :ugachi-extraction-risk-gate/SupplyDiversificationPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ugachi-extraction-risk-gate/entityId)
+    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/planObjective :ugachi-extraction-risk-gate/concentrationRiskBefore :ugachi-extraction-risk-gate/concentrationRiskAfter :ugachi-extraction-risk-gate/remediationSteps :ugachi-extraction-risk-gate/reversibilityScore])
+    (:invariant "Approval execution mode must match the validation digest of the associated risk gate verdict.")
+    (:meaning "Issues formal council approvals with optional conditions, binding them to the validation digest of the verdict."))
+
+  (class :ugachi-extraction-risk-gate/WellbecomingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ugachi-extraction-risk-gate/entityId)
+    (:required [:ugachi-extraction-risk-gate/entityId :ugachi-extraction-risk-gate/trajectoryPhase :ugachi-extraction-risk-gate/generationalHorizon :ugachi-extraction-risk-gate/remediationCommitment :ugachi-extraction-risk-gate/lastUpdated :ugachi-extraction-risk-gate/harmonyIndex])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A Council Lv7+ approval record authorizing live actuation for an extraction project."))
+    (:meaning "A longitudinal record tracking the wellbecoming alignment and generational impact trajectory of an extraction project."))
 
   (relation :ugachi-extraction-risk-gate/projectHasVerdict
     (:from :ugachi-extraction-risk-gate/ExtractionProject)
     (:to :ugachi-extraction-risk-gate/RiskGateVerdict)
     (:foreign-key :ugachi-extraction-risk-gate/entityId))
 
-  (relation :ugachi-extraction-risk-gate/projectHasWellbecoming
-    (:from :ugachi-extraction-risk-gate/ExtractionProject)
-    (:to :ugachi-extraction-risk-gate/WellbecomingRecord)
+  (relation :ugachi-extraction-risk-gate/verdictRequiresApproval
+    (:from :ugachi-extraction-risk-gate/RiskGateVerdict)
+    (:to :ugachi-extraction-risk-gate/CouncilGateApproval)
     (:foreign-key :ugachi-extraction-risk-gate/entityId))
 
-  (relation :ugachi-extraction-risk-gate/projectHasConsent
+  (relation :ugachi-extraction-risk-gate/projectRequiresConsent
     (:from :ugachi-extraction-risk-gate/ExtractionProject)
     (:to :ugachi-extraction-risk-gate/ConsentAttestation)
     (:foreign-key :ugachi-extraction-risk-gate/entityId))
 
-  (relation :ugachi-extraction-risk-gate/projectHasDiversification
+  (relation :ugachi-extraction-risk-gate/projectHasDiversificationPlan
     (:from :ugachi-extraction-risk-gate/ExtractionProject)
     (:to :ugachi-extraction-risk-gate/SupplyDiversificationPlan)
     (:foreign-key :ugachi-extraction-risk-gate/entityId))
 
-  (relation :ugachi-extraction-risk-gate/verdictRequiresCouncilApproval
-    (:from :ugachi-extraction-risk-gate/RiskGateVerdict)
-    (:to :ugachi-extraction-risk-gate/CouncilGateApproval)
+  (relation :ugachi-extraction-risk-gate/projectTracksWellbecoming
+    (:from :ugachi-extraction-risk-gate/ExtractionProject)
+    (:to :ugachi-extraction-risk-gate/WellbecomingRecord)
     (:foreign-key :ugachi-extraction-risk-gate/entityId))
+
+  (cross-relation :ugachi-extraction-risk-gate/ugachiExtractionRiskGateToRepositoryAnchor
+    (:from :ugachi-extraction-risk-gate/ExtractionProject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :ugachi-extraction-risk-gate/repositoryAnchorId))
+
+  (cross-relation :ugachi-extraction-risk-gate/ugachiExtractionRiskGateToCanonicalParent
+    (:from :ugachi-extraction-risk-gate/ExtractionProject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :ugachi-extraction-risk-gate/canonicalTargetId))
 
   (action :ugachi-extraction-risk-gate/submit-extraction-project
     (:target :ugachi-extraction-risk-gate/ExtractionProject)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Submit a new extraction project for risk-gate assessment by the ugachi gate."))
+    (:meaning "Creates a new extraction project record and initiates the risk-gate assessment pipeline."))
 
   (action :ugachi-extraction-risk-gate/run-risk-gate-assessment
     (:target :ugachi-extraction-risk-gate/RiskGateVerdict)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute the multi-generational wellbecoming risk gate and produce a verdict for the linked extraction project."))
-
-  (action :ugachi-extraction-risk-gate/attest-community-consent
-    (:target :ugachi-extraction-risk-gate/ConsentAttestation)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Record a formal consent attestation from a community or stakeholder body for an extraction project."))
-
-  (action :ugachi-extraction-risk-gate/propose-r0-remediation
-    (:target :ugachi-extraction-risk-gate/SupplyDiversificationPlan)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Design a reversible, remediated extraction pathway with supply diversification for a refused project."))
+    (:meaning "Executes the multi-generational wellbecoming risk evaluation and produces a formal verdict."))
 
   (action :ugachi-extraction-risk-gate/authorize-council-actuation
     (:target :ugachi-extraction-risk-gate/CouncilGateApproval)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a Council Lv7+ authorization for live actuation of a risk-gated extraction project."))
+    (:meaning "Issues a formal council approval for a risk-gated extraction project, optionally with conditions."))
+
+  (action :ugachi-extraction-risk-gate/attest-community-consent
+    (:target :ugachi-extraction-risk-gate/ConsentAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a formal community or stakeholder consent attestation linked to an extraction project."))
+
+  (action :ugachi-extraction-risk-gate/propose-r0-remediation
+    (:target :ugachi-extraction-risk-gate/SupplyDiversificationPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a remediation and supply-diversification plan for a project flagged during risk assessment."))
+
+  (action :ugachi-extraction-risk-gate/update-wellbecoming-trajectory
+    (:target :ugachi-extraction-risk-gate/WellbecomingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the wellbecoming alignment trajectory and harmony index for an extraction project."))
 
 )

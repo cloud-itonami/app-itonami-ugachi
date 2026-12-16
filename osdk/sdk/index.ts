@@ -4,6 +4,7 @@ export {
   proposeR0Remediation,
   runRiskGateAssessment,
   submitExtractionProject,
+  updateWellbecomingTrajectory,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -14,6 +15,8 @@ export {
   ConsentAttestation,
   CouncilGateApproval,
   ExtractionProject,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   RiskGateVerdict,
   SupplyDiversificationPlan,
   WellbecomingRecord,

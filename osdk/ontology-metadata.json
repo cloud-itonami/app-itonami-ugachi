@@ -2,7 +2,7 @@
   "actionTypes": {
     "attest-community-consent": {
       "apiName": "attest-community-consent",
-      "description": "Record a formal consent attestation from a community or stakeholder body for an extraction project.",
+      "description": "Records a formal community or stakeholder consent attestation linked to an extraction project.",
       "displayName": "Attest Community Consent",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "attestingBody": {
+        "attestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AttestedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestingBody",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "consentScope": {
@@ -26,6 +35,15 @@
           },
           "description": "",
           "displayName": "ConsentScope",
+          "required": true,
+          "typeClasses": []
+        },
+        "consentingCommunity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentingCommunity",
           "required": true,
           "typeClasses": []
         },
@@ -118,30 +136,30 @@
             }
           }
         },
-        "isMonopolyEntrenching": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsMonopolyEntrenching",
-          "required": true,
-          "typeClasses": []
-        },
-        "isRevocable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsRevocable",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "signedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SignedAt",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "retractionWindowDays": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RetractionWindowDays",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +187,7 @@
     },
     "authorize-council-actuation": {
       "apiName": "authorize-council-actuation",
-      "description": "Record a Council Lv7+ authorization for live actuation of a risk-gated extraction project.",
+      "description": "Issues a formal council approval for a risk-gated extraction project, optionally with conditions.",
       "displayName": "Authorize Council Actuation",
       "operations": [
         {
@@ -178,30 +196,39 @@
         }
       ],
       "parameters": {
-        "approvingBody": {
+        "approvalAuthority": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApprovingBody",
+          "displayName": "ApprovalAuthority",
           "required": true,
           "typeClasses": []
         },
-        "authorizedAt": {
+        "approvalTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AuthorizedAt",
+          "displayName": "ApprovalTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "councilLevel": {
+        "conditionsAttached": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CouncilLevel",
+          "displayName": "ConditionsAttached",
           "required": true,
           "typeClasses": []
         },
@@ -259,15 +286,6 @@
             }
           }
         },
-        "expiryAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExpiryAt",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -303,13 +321,31 @@
             }
           }
         },
-        "isActuationAuthorized": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revocable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActuationAuthorized",
-          "required": true,
+          "displayName": "Revocable",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +372,7 @@
     },
     "propose-r0-remediation": {
       "apiName": "propose-r0-remediation",
-      "description": "Design a reversible, remediated extraction pathway with supply diversification for a refused project.",
+      "description": "Creates a remediation and supply-diversification plan for a project flagged during risk assessment.",
       "displayName": "Propose R0 Remediation",
       "operations": [
         {
@@ -345,12 +381,30 @@
         }
       ],
       "parameters": {
-        "alternativeSourcesCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AlternativeSourcesCount",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "concentrationRiskAfter": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConcentrationRiskAfter",
+          "required": true,
+          "typeClasses": []
+        },
+        "concentrationRiskBefore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConcentrationRiskBefore",
           "required": true,
           "typeClasses": []
         },
@@ -360,15 +414,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "diversificationScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DiversificationScore",
           "required": true,
           "typeClasses": []
         },
@@ -452,22 +497,49 @@
             }
           }
         },
-        "isReversible": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsReversible",
-          "required": false,
-          "typeClasses": []
-        },
-        "planName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlanName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "planObjective": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanObjective",
           "required": true,
+          "typeClasses": []
+        },
+        "remediationSteps": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RemediationSteps",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reversibilityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReversibilityScore",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +566,7 @@
     },
     "run-risk-gate-assessment": {
       "apiName": "run-risk-gate-assessment",
-      "description": "Execute the multi-generational wellbecoming risk gate and produce a verdict for the linked extraction project.",
+      "description": "Executes the multi-generational wellbecoming risk evaluation and produces a formal verdict.",
       "displayName": "Run Risk Gate Assessment",
       "operations": [
         {
@@ -509,6 +581,15 @@
           },
           "description": "",
           "displayName": "AssessedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -566,12 +647,12 @@
             }
           }
         },
-        "gateVersion": {
+        "generationalImpact": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "GateVersion",
+          "displayName": "GenerationalImpact",
           "required": true,
           "typeClasses": []
         },
@@ -610,12 +691,21 @@
             }
           }
         },
-        "isActuationBlocked": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActuationBlocked",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -646,13 +736,22 @@
           "required": true,
           "typeClasses": []
         },
-        "verdictCode": {
+        "verdictOutcome": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VerdictCode",
+          "displayName": "VerdictOutcome",
           "required": true,
+          "typeClasses": []
+        },
+        "wellbecomingAlignment": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "WellbecomingAlignment",
+          "required": false,
           "typeClasses": []
         }
       },
@@ -661,7 +760,7 @@
     },
     "submit-extraction-project": {
       "apiName": "submit-extraction-project",
-      "description": "Submit a new extraction project for risk-gate assessment by the ugachi gate.",
+      "description": "Creates a new extraction project record and initiates the risk-gate assessment pipeline.",
       "displayName": "Submit Extraction Project",
       "operations": [
         {
@@ -670,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -681,7 +789,7 @@
         },
         "depthMeters": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "DepthMeters",
@@ -704,15 +812,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "estimatedYieldTons": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EstimatedYieldTons",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -741,6 +840,15 @@
               }
             }
           }
+        },
+        "gateStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateStatus",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -777,12 +885,12 @@
             }
           }
         },
-        "isDeepSea": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsDeepSea",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -804,12 +912,30 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "SubmittedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "supplyDiversificationScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SupplyDiversificationScore",
           "required": false,
           "typeClasses": []
         },
@@ -834,121 +960,307 @@
       },
       "rid": "ri.action.submit-extraction-project",
       "status": "ACTIVE"
+    },
+    "update-wellbecoming-trajectory": {
+      "apiName": "update-wellbecoming-trajectory",
+      "description": "Updates the wellbecoming alignment trajectory and harmony index for an extraction project.",
+      "displayName": "Update Wellbecoming Trajectory",
+      "operations": [
+        {
+          "objectTypeApiName": "WellbecomingRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "generationalHorizon": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "GenerationalHorizon",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "harmonyIndex": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HarmonyIndex",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "remediationCommitment": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RemediationCommitment",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "trajectoryPhase": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrajectoryPhase",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-wellbecoming-trajectory",
+      "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ugachi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ConsentAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -961,7 +1273,7 @@
           "cardinality": "ONE",
           "displayName": "project",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ExtractionProject.project-has-consent.ConsentAttestation",
+          "linkTypeRid": "ri.ExtractionProject.project-requires-consent.ConsentAttestation",
           "objectTypeApiName": "ExtractionProject",
           "status": "ACTIVE"
         }
@@ -970,7 +1282,7 @@
         "aliases": [],
         "apiName": "ConsentAttestation",
         "datasources": [],
-        "description": "A formal attestation of community or stakeholder consent for an extraction project.",
+        "description": "A recorded attestation of community or stakeholder consent for an extraction project.",
         "displayName": "Consent Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -980,12 +1292,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestingBody": {
+          "attestedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AttestedAt",
+            "rid": "ri.ConsentAttestation.attestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestingBody",
-            "rid": "ri.ConsentAttestation.attestingBody",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConsentAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -998,6 +1322,18 @@
             },
             "displayName": "ConsentScope",
             "rid": "ri.ConsentAttestation.consentScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentingCommunity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsentingCommunity",
+            "rid": "ri.ConsentAttestation.consentingCommunity",
             "status": {
               "type": "active"
             },
@@ -1064,36 +1400,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMonopolyEntrenching": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsMonopolyEntrenching",
-            "rid": "ri.ConsentAttestation.isMonopolyEntrenching",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConsentAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRevocable": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsRevocable",
-            "rid": "ri.ConsentAttestation.isRevocable",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConsentAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signedAt": {
+          "retractionWindowDays": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "SignedAt",
-            "rid": "ri.ConsentAttestation.signedAt",
+            "displayName": "RetractionWindowDays",
+            "rid": "ri.ConsentAttestation.retractionWindowDays",
             "status": {
               "type": "active"
             },
@@ -1134,7 +1470,7 @@
     "CouncilGateApproval": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1147,7 +1483,7 @@
           "cardinality": "ONE",
           "displayName": "verdict",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RiskGateVerdict.verdict-requires-council-approval.CouncilGateApproval",
+          "linkTypeRid": "ri.RiskGateVerdict.verdict-requires-approval.CouncilGateApproval",
           "objectTypeApiName": "RiskGateVerdict",
           "status": "ACTIVE"
         }
@@ -1156,7 +1492,7 @@
         "aliases": [],
         "apiName": "CouncilGateApproval",
         "datasources": [],
-        "description": "A Council Lv7+ approval record authorizing live actuation for an extraction project.",
+        "description": "A formal authorization record issued by the governing council for a risk-gated extraction project.",
         "displayName": "Council Gate Approval",
         "icon": {
           "color": "#2D72D2",
@@ -1166,36 +1502,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "approvingBody": {
+          "approvalAuthority": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApprovingBody",
-            "rid": "ri.CouncilGateApproval.approvingBody",
+            "displayName": "ApprovalAuthority",
+            "rid": "ri.CouncilGateApproval.approvalAuthority",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "authorizedAt": {
+          "approvalTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AuthorizedAt",
-            "rid": "ri.CouncilGateApproval.authorizedAt",
+            "displayName": "ApprovalTimestamp",
+            "rid": "ri.CouncilGateApproval.approvalTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "councilLevel": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CouncilLevel",
-            "rid": "ri.CouncilGateApproval.councilLevel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CouncilGateApproval.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conditionsAttached": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConditionsAttached",
+            "rid": "ri.CouncilGateApproval.conditionsAttached",
             "status": {
               "type": "active"
             },
@@ -1250,18 +1598,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expiryAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExpiryAt",
-            "rid": "ri.CouncilGateApproval.expiryAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1274,12 +1610,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActuationAuthorized": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CouncilGateApproval.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CouncilGateApproval.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revocable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActuationAuthorized",
-            "rid": "ri.CouncilGateApproval.isActuationAuthorized",
+            "displayName": "Revocable",
+            "rid": "ri.CouncilGateApproval.revocable",
             "status": {
               "type": "active"
             },
@@ -1320,7 +1680,7 @@
     "ExtractionProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1337,18 +1697,10 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "wellbecomingRecords",
-          "cardinality": "MANY",
-          "displayName": "wellbecomingRecords",
-          "linkTypeRid": "ri.ExtractionProject.project-has-wellbecoming.WellbecomingRecord",
-          "objectTypeApiName": "WellbecomingRecord",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "consentAttestations",
           "cardinality": "MANY",
           "displayName": "consentAttestations",
-          "linkTypeRid": "ri.ExtractionProject.project-has-consent.ConsentAttestation",
+          "linkTypeRid": "ri.ExtractionProject.project-requires-consent.ConsentAttestation",
           "objectTypeApiName": "ConsentAttestation",
           "status": "ACTIVE"
         },
@@ -1356,8 +1708,34 @@
           "apiName": "diversificationPlans",
           "cardinality": "MANY",
           "displayName": "diversificationPlans",
-          "linkTypeRid": "ri.ExtractionProject.project-has-diversification.SupplyDiversificationPlan",
+          "linkTypeRid": "ri.ExtractionProject.project-has-diversification-plan.SupplyDiversificationPlan",
           "objectTypeApiName": "SupplyDiversificationPlan",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "wellbecomingRecords",
+          "cardinality": "MANY",
+          "displayName": "wellbecomingRecords",
+          "linkTypeRid": "ri.ExtractionProject.project-tracks-wellbecoming.WellbecomingRecord",
+          "objectTypeApiName": "WellbecomingRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ugachi-extraction-risk-gate-to-repository-anchor.ExtractionProject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ugachi-extraction-risk-gate-to-canonical-parent.ExtractionProject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1365,7 +1743,7 @@
         "aliases": [],
         "apiName": "ExtractionProject",
         "datasources": [],
-        "description": "A proposed mining, well, quarry, or brine extraction initiative submitted for risk-gate assessment.",
+        "description": "A proposed mine, well, quarry, or brine extraction initiative submitted for risk-gate assessment.",
         "displayName": "Extraction Project",
         "icon": {
           "color": "#2D72D2",
@@ -1375,6 +1753,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExtractionProject.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1389,7 +1779,7 @@
           },
           "depthMeters": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "DepthMeters",
             "rid": "ri.ExtractionProject.depthMeters",
@@ -1423,24 +1813,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedYieldTons": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EstimatedYieldTons",
-            "rid": "ri.ExtractionProject.estimatedYieldTons",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.ExtractionProject.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateStatus",
+            "rid": "ri.ExtractionProject.gateStatus",
             "status": {
               "type": "active"
             },
@@ -1459,12 +1849,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeepSea": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDeepSea",
-            "rid": "ri.ExtractionProject.isDeepSea",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExtractionProject.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1495,12 +1885,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExtractionProject.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "submittedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "SubmittedAt",
             "rid": "ri.ExtractionProject.submittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supplyDiversificationScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SupplyDiversificationScore",
+            "rid": "ri.ExtractionProject.supplyDiversificationScore",
             "status": {
               "type": "active"
             },
@@ -1541,7 +1955,7 @@
     "RiskGateVerdict": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1559,10 +1973,10 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "councilApprovals",
+          "apiName": "approvals",
           "cardinality": "MANY",
-          "displayName": "councilApprovals",
-          "linkTypeRid": "ri.RiskGateVerdict.verdict-requires-council-approval.CouncilGateApproval",
+          "displayName": "approvals",
+          "linkTypeRid": "ri.RiskGateVerdict.verdict-requires-approval.CouncilGateApproval",
           "objectTypeApiName": "CouncilGateApproval",
           "status": "ACTIVE"
         }
@@ -1571,7 +1985,7 @@
         "aliases": [],
         "apiName": "RiskGateVerdict",
         "datasources": [],
-        "description": "The formal assessment outcome produced by the ugachi gate for a given extraction project.",
+        "description": "The formal assessment outcome of a multi-generational wellbecoming risk evaluation for an extraction project.",
         "displayName": "Risk Gate Verdict",
         "icon": {
           "color": "#2D72D2",
@@ -1587,6 +2001,18 @@
             },
             "displayName": "AssessedAt",
             "rid": "ri.RiskGateVerdict.assessedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RiskGateVerdict.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1641,12 +2067,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateVersion": {
+          "generationalImpact": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "GateVersion",
-            "rid": "ri.RiskGateVerdict.gateVersion",
+            "displayName": "GenerationalImpact",
+            "rid": "ri.RiskGateVerdict.generationalImpact",
             "status": {
               "type": "active"
             },
@@ -1665,12 +2091,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActuationBlocked": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActuationBlocked",
-            "rid": "ri.RiskGateVerdict.isActuationBlocked",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RiskGateVerdict.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RiskGateVerdict.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1713,12 +2151,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verdictCode": {
+          "verdictOutcome": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerdictCode",
-            "rid": "ri.RiskGateVerdict.verdictCode",
+            "displayName": "VerdictOutcome",
+            "rid": "ri.RiskGateVerdict.verdictOutcome",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "wellbecomingAlignment": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "WellbecomingAlignment",
+            "rid": "ri.RiskGateVerdict.wellbecomingAlignment",
             "status": {
               "type": "active"
             },
@@ -1735,7 +2185,7 @@
     "SupplyDiversificationPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1748,7 +2198,7 @@
           "cardinality": "ONE",
           "displayName": "project",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ExtractionProject.project-has-diversification.SupplyDiversificationPlan",
+          "linkTypeRid": "ri.ExtractionProject.project-has-diversification-plan.SupplyDiversificationPlan",
           "objectTypeApiName": "ExtractionProject",
           "status": "ACTIVE"
         }
@@ -1757,7 +2207,7 @@
         "aliases": [],
         "apiName": "SupplyDiversificationPlan",
         "datasources": [],
-        "description": "A plan demonstrating how an extraction project contributes to or mitigates supply concentration risk.",
+        "description": "A plan detailing how an extraction project contributes to or mitigates supply chain concentration risk.",
         "displayName": "Supply Diversification Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1767,12 +2217,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "alternativeSourcesCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "AlternativeSourcesCount",
-            "rid": "ri.SupplyDiversificationPlan.alternativeSourcesCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupplyDiversificationPlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "concentrationRiskAfter": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConcentrationRiskAfter",
+            "rid": "ri.SupplyDiversificationPlan.concentrationRiskAfter",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "concentrationRiskBefore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConcentrationRiskBefore",
+            "rid": "ri.SupplyDiversificationPlan.concentrationRiskBefore",
             "status": {
               "type": "active"
             },
@@ -1785,18 +2259,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SupplyDiversificationPlan.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "diversificationScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DiversificationScore",
-            "rid": "ri.SupplyDiversificationPlan.diversificationScore",
             "status": {
               "type": "active"
             },
@@ -1851,24 +2313,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReversible": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsReversible",
-            "rid": "ri.SupplyDiversificationPlan.isReversible",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupplyDiversificationPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planName": {
+          "planObjective": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanName",
-            "rid": "ri.SupplyDiversificationPlan.planName",
+            "displayName": "PlanObjective",
+            "rid": "ri.SupplyDiversificationPlan.planObjective",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "remediationSteps": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RemediationSteps",
+            "rid": "ri.SupplyDiversificationPlan.remediationSteps",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupplyDiversificationPlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reversibilityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReversibilityScore",
+            "rid": "ri.SupplyDiversificationPlan.reversibilityScore",
             "status": {
               "type": "active"
             },
@@ -1909,7 +2407,7 @@
     "WellbecomingRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1922,7 +2420,7 @@
           "cardinality": "ONE",
           "displayName": "project",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ExtractionProject.project-has-wellbecoming.WellbecomingRecord",
+          "linkTypeRid": "ri.ExtractionProject.project-tracks-wellbecoming.WellbecomingRecord",
           "objectTypeApiName": "ExtractionProject",
           "status": "ACTIVE"
         }
@@ -1931,7 +2429,7 @@
         "aliases": [],
         "apiName": "WellbecomingRecord",
         "datasources": [],
-        "description": "A multi-generational (child-grandchild) wellbecoming impact assessment tied to an extraction project.",
+        "description": "A longitudinal record tracking the wellbecoming alignment and generational impact trajectory of an extraction project.",
         "displayName": "Wellbecoming Record",
         "icon": {
           "color": "#2D72D2",
@@ -1941,24 +2439,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "aquiferImpactIndex": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AquiferImpactIndex",
-            "rid": "ri.WellbecomingRecord.aquiferImpactIndex",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "assessedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AssessedAt",
-            "rid": "ri.WellbecomingRecord.assessedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WellbecomingRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2013,12 +2499,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generationDepth": {
+          "generationalHorizon": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "GenerationDepth",
-            "rid": "ri.WellbecomingRecord.generationDepth",
+            "displayName": "GenerationalHorizon",
+            "rid": "ri.WellbecomingRecord.generationalHorizon",
             "status": {
               "type": "active"
             },
@@ -2037,24 +2523,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRemediable": {
+          "harmonyIndex": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsRemediable",
-            "rid": "ri.WellbecomingRecord.isRemediable",
+            "displayName": "HarmonyIndex",
+            "rid": "ri.WellbecomingRecord.harmonyIndex",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "soilRecoveryScore": {
+          "lastUpdated": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "SoilRecoveryScore",
-            "rid": "ri.WellbecomingRecord.soilRecoveryScore",
+            "displayName": "LastUpdated",
+            "rid": "ri.WellbecomingRecord.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WellbecomingRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "remediationCommitment": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RemediationCommitment",
+            "rid": "ri.WellbecomingRecord.remediationCommitment",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WellbecomingRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trajectoryPhase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrajectoryPhase",
+            "rid": "ri.WellbecomingRecord.trajectoryPhase",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2625,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ugachiExtractionRiskGateGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "ugachiExtractionRiskGateGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ugachi-extraction-risk-gate-to-repository-anchor.ExtractionProject",
+          "objectTypeApiName": "ExtractionProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ugachiExtractionRiskGateDomainItems",
+          "cardinality": "MANY",
+          "displayName": "ugachiExtractionRiskGateDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ugachi-extraction-risk-gate-to-canonical-parent.ExtractionProject",
+          "objectTypeApiName": "ExtractionProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiUgachi",
-    "description": "Governed ontology for the §2(l) extraction-risk assessment boundary that authorizes or refuses mining, drilling, and quarrying projects through a multi-generational wellbecoming risk gate.",
+    "description": "Governed ontology for the §2(l) extraction risk-gate boundary that assesses, refuses, or permits-designs mining and extraction projects through multi-generational wellbecoming risk evaluation.",
     "displayName": "Ugachi Extraction Risk Gate",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ugachi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace attestCommunityConsent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestingBody: {
-      displayName: 'AttestingBody';
+    attestedAt: {
+      displayName: 'AttestedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    consentingCommunity: {
+      displayName: 'ConsentingCommunity';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,23 +65,23 @@ export namespace attestCommunityConsent {
       nullable: false;
       type: 'string';
     };
-    isMonopolyEntrenching: {
-      displayName: 'IsMonopolyEntrenching';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    isRevocable: {
-      displayName: 'IsRevocable';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    signedAt: {
-      displayName: 'SignedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    retractionWindowDays: {
+      displayName: 'RetractionWindowDays';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,14 @@ export namespace attestCommunityConsent {
   };
 
   /**
-   * Record a formal consent attestation from a community or stakeholder body for an extraction project.
+   * Records a formal community or stakeholder consent attestation linked to an extraction project.
    */
   export interface Params {
-    readonly attestingBody: ActionParam.PrimitiveType<'string'>;
+    readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly consentingCommunity: ActionParam.PrimitiveType<'string'>;
 
     readonly consentScope: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +119,11 @@ export namespace attestCommunityConsent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMonopolyEntrenching: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isRevocable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly retractionWindowDays?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace attestCommunityConsent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a formal consent attestation from a community or stakeholder body for an extraction project.
+     * Records a formal community or stakeholder consent attestation linked to an extraction project.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attestCommunityConsent.Params,
@@ -132,29 +148,31 @@ export namespace attestCommunityConsent {
 }
 
 /**
- * Record a formal consent attestation from a community or stakeholder body for an extraction project.
+ * Records a formal community or stakeholder consent attestation linked to an extraction project.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} attestingBody
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} consentingCommunity
  * @param {ActionParam.PrimitiveType<"string">} consentScope
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isMonopolyEntrenching
- * @param {ActionParam.PrimitiveType<"boolean">} [isRevocable]
- * @param {ActionParam.PrimitiveType<"timestamp">} [signedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [retractionWindowDays]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface attestCommunityConsent extends ActionDefinition<attestCommunityConsent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attestCommunityConsent';
-    description: 'Record a formal consent attestation from a community or stakeholder body for an extraction project.';
+    description: 'Records a formal community or stakeholder consent attestation linked to an extraction project.';
     displayName: 'Attest Community Consent';
     modifiedEntities: {
       ConsentAttestation: {
