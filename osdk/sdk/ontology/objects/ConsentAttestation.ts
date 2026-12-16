@@ -17,16 +17,18 @@ import type {
 
 export namespace ConsentAttestation {
   export type PropertyKeys =
-    | 'attestingBody'
+    | 'attestedAt'
+    | 'canonicalTargetId'
+    | 'consentingCommunity'
     | 'consentScope'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMonopolyEntrenching'
-    | 'isRevocable'
-    | 'signedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'retractionWindowDays'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +40,21 @@ export namespace ConsentAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'AttestingBody'
+     *   display name: 'AttestedAt'
      */
-    readonly attestingBody: $PropType['string'] | undefined;
+    readonly attestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentingCommunity'
+     */
+    readonly consentingCommunity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +94,21 @@ export namespace ConsentAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsMonopolyEntrenching'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isMonopolyEntrenching: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsRevocable'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isRevocable: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignedAt'
+     *   display name: 'RetractionWindowDays'
      */
-    readonly signedAt: $PropType['timestamp'] | undefined;
+    readonly retractionWindowDays: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ConsentAttestation extends $ObjectTypeDefinition {
     strictProps: ConsentAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConsentAttestation';
-    description: 'A formal attestation of community or stakeholder consent for an extraction project.';
+    description: 'A recorded attestation of community or stakeholder consent for an extraction project.';
     displayName: 'Consent Attestation';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface ConsentAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       project: $ObjectMetadata.Link<ExtractionProject, false>;
@@ -161,9 +175,21 @@ export interface ConsentAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestingBody'
+       *   display name: 'AttestedAt'
        */
-      attestingBody: $PropertyDef<'string', 'nullable', 'single'>;
+      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentingCommunity'
+       */
+      consentingCommunity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +229,21 @@ export interface ConsentAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMonopolyEntrenching'
+       *   display name: 'OntologyVerificationState'
        */
-      isMonopolyEntrenching: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsRevocable'
+       *   display name: 'RepositoryAnchorId'
        */
-      isRevocable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignedAt'
+       *   display name: 'RetractionWindowDays'
        */
-      signedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      retractionWindowDays: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,6 +17,12 @@ export namespace runRiskGateAssessment {
       nullable: true;
       type: 'timestamp';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,11 @@ export namespace runRiskGateAssessment {
       nullable: false;
       type: 'string';
     };
-    gateVersion: {
-      displayName: 'GateVersion';
+    generationalImpact: {
+      displayName: 'GenerationalImpact';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,11 +59,17 @@ export namespace runRiskGateAssessment {
       nullable: false;
       type: 'string';
     };
-    isActuationBlocked: {
-      displayName: 'IsActuationBlocked';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     riskScore: {
       displayName: 'RiskScore';
@@ -77,19 +89,27 @@ export namespace runRiskGateAssessment {
       nullable: false;
       type: 'string';
     };
-    verdictCode: {
-      displayName: 'VerdictCode';
+    verdictOutcome: {
+      displayName: 'VerdictOutcome';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
+    wellbecomingAlignment: {
+      displayName: 'WellbecomingAlignment';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Execute the multi-generational wellbecoming risk gate and produce a verdict for the linked extraction project.
+   * Executes the multi-generational wellbecoming risk evaluation and produces a formal verdict.
    */
   export interface Params {
     readonly assessedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,11 +119,13 @@ export namespace runRiskGateAssessment {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateVersion: ActionParam.PrimitiveType<'string'>;
+    readonly generationalImpact: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActuationBlocked?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly riskScore: ActionParam.PrimitiveType<'double'>;
 
@@ -111,13 +133,15 @@ export namespace runRiskGateAssessment {
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verdictCode: ActionParam.PrimitiveType<'string'>;
+    readonly verdictOutcome: ActionParam.PrimitiveType<'string'>;
+
+    readonly wellbecomingAlignment?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute the multi-generational wellbecoming risk gate and produce a verdict for the linked extraction project.
+     * Executes the multi-generational wellbecoming risk evaluation and produces a formal verdict.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runRiskGateAssessment.Params,
@@ -132,29 +156,32 @@ export namespace runRiskGateAssessment {
 }
 
 /**
- * Execute the multi-generational wellbecoming risk gate and produce a verdict for the linked extraction project.
+ * Executes the multi-generational wellbecoming risk evaluation and produces a formal verdict.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} [assessedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateVersion
+ * @param {ActionParam.PrimitiveType<"integer">} generationalImpact
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActuationBlocked]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} riskScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdictCode
+ * @param {ActionParam.PrimitiveType<"string">} verdictOutcome
+ * @param {ActionParam.PrimitiveType<"boolean">} [wellbecomingAlignment]
  */
 export interface runRiskGateAssessment extends ActionDefinition<runRiskGateAssessment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runRiskGateAssessment';
-    description: 'Execute the multi-generational wellbecoming risk gate and produce a verdict for the linked extraction project.';
+    description: 'Executes the multi-generational wellbecoming risk evaluation and produces a formal verdict.';
     displayName: 'Run Risk Gate Assessment';
     modifiedEntities: {
       RiskGateVerdict: {

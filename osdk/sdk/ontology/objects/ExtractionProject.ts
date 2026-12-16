@@ -2,9 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RiskGateVerdict } from './RiskGateVerdict.js';
-import type { WellbecomingRecord } from './WellbecomingRecord.js';
 import type { ConsentAttestation } from './ConsentAttestation.js';
 import type { SupplyDiversificationPlan } from './SupplyDiversificationPlan.js';
+import type { WellbecomingRecord } from './WellbecomingRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,28 +22,39 @@ import type {
 
 export namespace ExtractionProject {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'depthMeters'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedYieldTons'
     | 'executionMode'
+    | 'gateStatus'
     | 'governanceStatus'
-    | 'isDeepSea'
+    | 'ontologyVerificationState'
     | 'projectName'
     | 'projectType'
+    | 'repositoryAnchorId'
     | 'submittedAt'
+    | 'supplyDiversificationScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly consentAttestations: ConsentAttestation.ObjectSet;
     readonly diversificationPlans: SupplyDiversificationPlan.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly verdicts: RiskGateVerdict.ObjectSet;
     readonly wellbecomingRecords: WellbecomingRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,7 +66,7 @@ export namespace ExtractionProject {
      *
      *   display name: 'DepthMeters'
      */
-    readonly depthMeters: $PropType['integer'] | undefined;
+    readonly depthMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +82,15 @@ export namespace ExtractionProject {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedYieldTons'
-     */
-    readonly estimatedYieldTons: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GateStatus'
+     */
+    readonly gateStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +100,9 @@ export namespace ExtractionProject {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeepSea'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDeepSea: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,9 +118,21 @@ export namespace ExtractionProject {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SubmittedAt'
      */
     readonly submittedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupplyDiversificationScore'
+     */
+    readonly supplyDiversificationScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +175,7 @@ export interface ExtractionProject extends $ObjectTypeDefinition {
     strictProps: ExtractionProject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExtractionProject';
-    description: 'A proposed mining, well, quarry, or brine extraction initiative submitted for risk-gate assessment.';
+    description: 'A proposed mine, well, quarry, or brine extraction initiative submitted for risk-gate assessment.';
     displayName: 'Extraction Project';
     icon: {
       type: 'blueprint';
@@ -159,14 +184,16 @@ export interface ExtractionProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       consentAttestations: $ObjectMetadata.Link<ConsentAttestation, true>;
       diversificationPlans: $ObjectMetadata.Link<SupplyDiversificationPlan, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       verdicts: $ObjectMetadata.Link<RiskGateVerdict, true>;
       wellbecomingRecords: $ObjectMetadata.Link<WellbecomingRecord, true>;
     };
@@ -174,6 +201,12 @@ export interface ExtractionProject extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,7 +218,7 @@ export interface ExtractionProject extends $ObjectTypeDefinition {
        *
        *   display name: 'DepthMeters'
        */
-      depthMeters: $PropertyDef<'integer', 'nullable', 'single'>;
+      depthMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,15 +234,15 @@ export interface ExtractionProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedYieldTons'
-       */
-      estimatedYieldTons: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GateStatus'
+       */
+      gateStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,9 +252,9 @@ export interface ExtractionProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeepSea'
+       *   display name: 'OntologyVerificationState'
        */
-      isDeepSea: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,9 +270,21 @@ export interface ExtractionProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SubmittedAt'
        */
       submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupplyDiversificationScore'
+       */
+      supplyDiversificationScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

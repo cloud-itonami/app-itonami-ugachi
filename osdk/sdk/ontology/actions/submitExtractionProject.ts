@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitExtractionProject {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -21,7 +27,7 @@ export namespace submitExtractionProject {
       displayName: 'DepthMeters';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,16 +41,16 @@ export namespace submitExtractionProject {
       nullable: false;
       type: 'string';
     };
-    estimatedYieldTons: {
-      displayName: 'EstimatedYieldTons';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    gateStatus: {
+      displayName: 'GateStatus';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     governanceStatus: {
@@ -53,11 +59,11 @@ export namespace submitExtractionProject {
       nullable: false;
       type: 'string';
     };
-    isDeepSea: {
-      displayName: 'IsDeepSea';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     projectName: {
       displayName: 'ProjectName';
@@ -71,11 +77,23 @@ export namespace submitExtractionProject {
       nullable: false;
       type: 'string';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     submittedAt: {
       displayName: 'SubmittedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    supplyDiversificationScore: {
+      displayName: 'SupplyDiversificationScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +110,36 @@ export namespace submitExtractionProject {
   };
 
   /**
-   * Submit a new extraction project for risk-gate assessment by the ugachi gate.
+   * Creates a new extraction project record and initiates the risk-gate assessment pipeline.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly depthMeters: ActionParam.PrimitiveType<'integer'>;
+    readonly depthMeters: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly estimatedYieldTons?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly gateStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeepSea?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly projectName: ActionParam.PrimitiveType<'string'>;
 
     readonly projectType: ActionParam.PrimitiveType<'string'>;
 
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly supplyDiversificationScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace submitExtractionProject {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a new extraction project for risk-gate assessment by the ugachi gate.
+     * Creates a new extraction project record and initiates the risk-gate assessment pipeline.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitExtractionProject.Params,
@@ -140,30 +164,33 @@ export namespace submitExtractionProject {
 }
 
 /**
- * Submit a new extraction project for risk-gate assessment by the ugachi gate.
+ * Creates a new extraction project record and initiates the risk-gate assessment pipeline.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} depthMeters
+ * @param {ActionParam.PrimitiveType<"double">} depthMeters
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"double">} [estimatedYieldTons]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} [gateStatus]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeepSea]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} projectName
  * @param {ActionParam.PrimitiveType<"string">} projectType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
+ * @param {ActionParam.PrimitiveType<"double">} [supplyDiversificationScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitExtractionProject extends ActionDefinition<submitExtractionProject.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitExtractionProject';
-    description: 'Submit a new extraction project for risk-gate assessment by the ugachi gate.';
+    description: 'Creates a new extraction project record and initiates the risk-gate assessment pipeline.';
     displayName: 'Submit Extraction Project';
     modifiedEntities: {
       ExtractionProject: {

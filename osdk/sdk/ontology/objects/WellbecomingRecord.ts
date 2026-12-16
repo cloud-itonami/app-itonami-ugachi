@@ -17,16 +17,19 @@ import type {
 
 export namespace WellbecomingRecord {
   export type PropertyKeys =
-    | 'aquiferImpactIndex'
-    | 'assessedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generationDepth'
+    | 'generationalHorizon'
     | 'governanceStatus'
-    | 'isRemediable'
-    | 'soilRecoveryScore'
+    | 'harmonyIndex'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'remediationCommitment'
+    | 'repositoryAnchorId'
+    | 'trajectoryPhase'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,15 +41,9 @@ export namespace WellbecomingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'AquiferImpactIndex'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aquiferImpactIndex: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AssessedAt'
-     */
-    readonly assessedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +71,9 @@ export namespace WellbecomingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GenerationDepth'
+     *   display name: 'GenerationalHorizon'
      */
-    readonly generationDepth: $PropType['integer'] | undefined;
+    readonly generationalHorizon: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +83,39 @@ export namespace WellbecomingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsRemediable'
+     *   display name: 'HarmonyIndex'
      */
-    readonly isRemediable: $PropType['boolean'] | undefined;
+    readonly harmonyIndex: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoilRecoveryScore'
+     *   display name: 'LastUpdated'
      */
-    readonly soilRecoveryScore: $PropType['double'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RemediationCommitment'
+     */
+    readonly remediationCommitment: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrajectoryPhase'
+     */
+    readonly trajectoryPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface WellbecomingRecord extends $ObjectTypeDefinition {
     strictProps: WellbecomingRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WellbecomingRecord';
-    description: 'A multi-generational (child-grandchild) wellbecoming impact assessment tied to an extraction project.';
+    description: 'A longitudinal record tracking the wellbecoming alignment and generational impact trajectory of an extraction project.';
     displayName: 'Wellbecoming Record';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface WellbecomingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       project: $ObjectMetadata.Link<ExtractionProject, false>;
@@ -161,15 +182,9 @@ export interface WellbecomingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AquiferImpactIndex'
+       *   display name: 'CanonicalTargetId'
        */
-      aquiferImpactIndex: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AssessedAt'
-       */
-      assessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +212,9 @@ export interface WellbecomingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenerationDepth'
+       *   display name: 'GenerationalHorizon'
        */
-      generationDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      generationalHorizon: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +224,39 @@ export interface WellbecomingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRemediable'
+       *   display name: 'HarmonyIndex'
        */
-      isRemediable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      harmonyIndex: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoilRecoveryScore'
+       *   display name: 'LastUpdated'
        */
-      soilRecoveryScore: $PropertyDef<'double', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RemediationCommitment'
+       */
+      remediationCommitment: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrajectoryPhase'
+       */
+      trajectoryPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,23 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace proposeR0Remediation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    alternativeSourcesCount: {
-      displayName: 'AlternativeSourcesCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    concentrationRiskAfter: {
+      displayName: 'ConcentrationRiskAfter';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
+    };
+    concentrationRiskBefore: {
+      displayName: 'ConcentrationRiskBefore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    diversificationScore: {
-      displayName: 'DiversificationScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,17 +59,35 @@ export namespace proposeR0Remediation {
       nullable: false;
       type: 'string';
     };
-    isReversible: {
-      displayName: 'IsReversible';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    planName: {
-      displayName: 'PlanName';
+    planObjective: {
+      displayName: 'PlanObjective';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    remediationSteps: {
+      displayName: 'RemediationSteps';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reversibilityScore: {
+      displayName: 'ReversibilityScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,14 +104,16 @@ export namespace proposeR0Remediation {
   };
 
   /**
-   * Design a reversible, remediated extraction pathway with supply diversification for a refused project.
+   * Creates a remediation and supply-diversification plan for a project flagged during risk assessment.
    */
   export interface Params {
-    readonly alternativeSourcesCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly concentrationRiskAfter: ActionParam.PrimitiveType<'double'>;
+
+    readonly concentrationRiskBefore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly diversificationScore: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +123,15 @@ export namespace proposeR0Remediation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReversible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly planName: ActionParam.PrimitiveType<'string'>;
+    readonly planObjective: ActionParam.PrimitiveType<'string'>;
+
+    readonly remediationSteps?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reversibilityScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace proposeR0Remediation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Design a reversible, remediated extraction pathway with supply diversification for a refused project.
+     * Creates a remediation and supply-diversification plan for a project flagged during risk assessment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: proposeR0Remediation.Params,
@@ -124,28 +156,32 @@ export namespace proposeR0Remediation {
 }
 
 /**
- * Design a reversible, remediated extraction pathway with supply diversification for a refused project.
+ * Creates a remediation and supply-diversification plan for a project flagged during risk assessment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} alternativeSourcesCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} concentrationRiskAfter
+ * @param {ActionParam.PrimitiveType<"double">} concentrationRiskBefore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} diversificationScore
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReversible]
- * @param {ActionParam.PrimitiveType<"string">} planName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} planObjective
+ * @param {ActionParam.PrimitiveType<"string">} [remediationSteps]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [reversibilityScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface proposeR0Remediation extends ActionDefinition<proposeR0Remediation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'proposeR0Remediation';
-    description: 'Design a reversible, remediated extraction pathway with supply diversification for a refused project.';
+    description: 'Creates a remediation and supply-diversification plan for a project flagged during risk assessment.';
     displayName: 'Propose R0 Remediation';
     modifiedEntities: {
       SupplyDiversificationPlan: {
